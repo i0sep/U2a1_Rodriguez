@@ -1,5 +1,7 @@
 package com.example.poyect.ui.mes
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,7 +14,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,6 +55,10 @@ import java.time.YearMonth
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaMes(
+    onNuevo: (YearMonth) -> Unit,
+    onEditar: (Long) -> Unit,
+    @StringRes mensajeExterno: Int,
+    onMensajeExternoMostrado: () -> Unit,
     viewModel: MesViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val estado by viewModel.uiState.collectAsStateWithLifecycle()
@@ -61,12 +69,25 @@ fun PantallaMes(
     LaunchedEffect(Unit) {
         viewModel.mensajes.collect { snackbar.showSnackbar(it.texto(context)) }
     }
+    // Mensaje que llega de otra pantalla (M-01 al guardar en P-02). Se marca como mostrado
+    // antes de enseñarlo para que no se repita al girar.
+    LaunchedEffect(mensajeExterno) {
+        if (mensajeExterno != 0) {
+            onMensajeExternoMostrado()
+            snackbar.showSnackbar(context.getString(mensajeExterno))
+        }
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(title = { Text(stringResource(R.string.app_name)) })
         },
-        snackbarHost = { SnackbarHost(snackbar) }
+        snackbarHost = { SnackbarHost(snackbar) },
+        floatingActionButton = {
+            FloatingActionButton(onClick = { onNuevo(estado.mes) }) {
+                Icon(Icons.Filled.Add, stringResource(R.string.cd_nuevo_movimiento))
+            }
+        }
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             CabeceraMes(
@@ -88,7 +109,11 @@ fun PantallaMes(
             } else {
                 LazyColumn(Modifier.fillMaxSize()) {
                     items(estado.movimientos, key = { it.id }) { movimiento ->
-                        FilaMovimiento(movimiento, estado.moneda)
+                        FilaMovimiento(
+                            movimiento,
+                            estado.moneda,
+                            Modifier.clickable { onEditar(movimiento.id) }
+                        )
                         HorizontalDivider()
                     }
                 }

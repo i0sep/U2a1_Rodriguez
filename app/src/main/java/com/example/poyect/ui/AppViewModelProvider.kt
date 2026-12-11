@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.poyect.CuantoMeQuedaApplication
 import com.example.poyect.ui.mes.MesViewModel
+import com.example.poyect.ui.movimiento.MovimientoViewModel
 
 /** Fábrica de todos los ViewModel de la app: les pasa los repositorios del AppContainer. */
 object AppViewModelProvider {
@@ -14,6 +15,14 @@ object AppViewModelProvider {
         initializer {
             val container = aplicacion().container
             MesViewModel(
+                createSavedStateHandle(),
+                container.movimientosRepositorio,
+                container.preferenciasRepositorio
+            )
+        }
+        initializer {
+            val container = aplicacion().container
+            MovimientoViewModel(
                 createSavedStateHandle(),
                 container.movimientosRepositorio,
                 container.preferenciasRepositorio
