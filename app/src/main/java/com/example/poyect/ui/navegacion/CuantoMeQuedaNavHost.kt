@@ -17,6 +17,7 @@ import com.example.poyect.R
 import com.example.poyect.ui.ajustes.PantallaAjustes
 import com.example.poyect.ui.mes.PantallaMes
 import com.example.poyect.ui.movimiento.PantallaMovimiento
+import com.example.poyect.ui.resumen.PantallaResumen
 import java.time.YearMonth
 
 /** Rutas y argumentos de navegación de la app. */
@@ -35,8 +36,14 @@ object Rutas {
     fun nuevoMovimiento(mes: YearMonth) = "movimiento?$ARG_ANIO=${mes.year}&$ARG_MES=${mes.monthValue}"
     fun editarMovimiento(id: Long) = "movimiento?$ARG_ID=$id"
 
+    /** P-01 abierta en un mes concreto (RF-15). */
+    fun mes(anio: Int, mes: Int) = "mes?$ARG_ANIO=$anio&$ARG_MES=$mes"
+
     /** P-03. */
     const val AJUSTES = "ajustes"
+
+    /** P-04. */
+    const val RESUMEN = "resumen"
 
     /** Clave para pasar a P-01 el mensaje que debe mostrar al volver (M-01). */
     const val MENSAJE = "mensaje"
@@ -65,7 +72,8 @@ fun CuantoMeQuedaNavHost(
                 onEditar = { id -> navController.navegarDesde(entrada, Rutas.editarMovimiento(id)) },
                 mensajeExterno = mensaje,
                 onMensajeExternoMostrado = { entrada.savedStateHandle[Rutas.MENSAJE] = 0 },
-                onAjustes = { navController.navegarDesde(entrada, Rutas.AJUSTES) }
+                onAjustes = { navController.navegarDesde(entrada, Rutas.AJUSTES) },
+                onResumen = { navController.navegarDesde(entrada, Rutas.RESUMEN) }
             )
         }
 
@@ -91,6 +99,22 @@ fun CuantoMeQuedaNavHost(
         // P-03 Ajustes
         composable(Rutas.AJUSTES) {
             PantallaAjustes(onVolver = dropUnlessResumed { navController.popBackStack() })
+        }
+
+        // P-04 Resumen anual
+        composable(Rutas.RESUMEN) { entrada ->
+            PantallaResumen(
+                onVolver = dropUnlessResumed { navController.popBackStack() },
+                // RF-15: abre P-01 en el mes tocado, sustituyendo a la P-01 que había
+                // (así Atrás desde ese mes sale de la app y no vuelve a otro P-01)
+                onMesClick = { anio, mes ->
+                    if (entrada.lifecycle.currentState == Lifecycle.State.RESUMED) {
+                        navController.navigate(Rutas.mes(anio, mes)) {
+                            popUpTo(Rutas.MES) { inclusive = true }
+                        }
+                    }
+                }
+            )
         }
     }
 }

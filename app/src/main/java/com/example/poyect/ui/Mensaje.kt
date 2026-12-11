@@ -9,7 +9,7 @@ import androidx.annotation.StringRes
  * «Importados 3 movimientos» + «(1 líneas ignoradas)» en M-06.
  */
 data class Mensaje(
-    @StringRes val id: Int,
+    @param:StringRes val id: Int,
     val args: List<Any> = emptyList(),
     val siguiente: Mensaje? = null
 ) {

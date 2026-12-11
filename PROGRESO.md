@@ -21,8 +21,8 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | RF-11 | Moneda € / $ en DataStore | Hecho | Desplegable `SelectorMoneda` en P-03; `cambiarMoneda()` guarda el código `EUR`/`USD` al momento. Todas las pantallas leen `preferencias.moneda` (Flow) y formatean con `formatearImporte(valor, moneda)`. Acceso desde el menú ⋮ de P-01. |
 | RF-12 | Exportar mes a CSV | Hecho | Menú ⋮ → `MesViewModel.exportar()`: lee `listaDelMes` de Room y `FicherosRepositorio.exportar()` escribe (sobrescribe) `movimientos_AAAA_MM.csv` en `getExternalFilesDir(null)` con `Dispatchers.IO`; cada línea con `Movimiento.aLineaCsv()` (`util/Csv.kt`, importe `Locale.US` `%.2f`). Mes vacío → archivo vacío. M-04 / M-05. |
 | RF-13 | Importar mes desde CSV con D-02 | Hecho | Menú ⋮ → `DialogoImportar` (D-02) → `MesViewModel.importar()`: `FicherosRepositorio.leer()` (IO) valida cada línea con `parsearLineaCsv()` (formato, enums, categoría del tipo, apartado 7 y mes); si hay válidas, `sustituirMes()` borra e inserta en una `@Transaction`. M-06/M-07/M-08. Decisiones: las líneas en blanco se saltan sin contarlas como ignoradas; en el CSV el importe solo admite punto; si el archivo existe pero no se puede leer se muestra M-08. Probado en `CsvTest`. |
-| RF-14 | [A MANO] Resumen anual | Pendiente | |
-| RF-15 | (Opcional) Abrir mes desde resumen | Pendiente | |
+| RF-14 | [A MANO] Resumen anual | Pendiente | A mano. Preparado: ruta `resumen`, opción «Resumen anual» del menú ⋮ y `ui/resumen/PantallaResumen.kt` con barra y botón Atrás, y un TODO con lo que falta (ResumenViewModel + ResumenUiState, su initializer en `AppViewModelProvider`, contenido). Strings y `colorSaldo()` ya existen. |
+| RF-15 | (Opcional) Abrir mes desde resumen | Hecho (navegación) | `PantallaResumen` recibe `onMesClick(anio, mes)`; el NavHost navega a `mes?anio=&mes=` con `popUpTo(Rutas.MES) { inclusive = true }` (una sola P-01 en la pila) y `MesViewModel` usa esos argumentos en vez del mes actual. Funcionará cuando las filas de RF-14 llamen a `onMesClick`. |
 
 ## Base del proyecto
 
@@ -31,7 +31,7 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | Dependencias (Room + KSP, DataStore, Navigation) | Hecho | Room 2.8.5 + KSP 2.3.15 (las KSP 2.2.x no funcionan con el Kotlin integrado de AGP 9), DataStore 1.1.7, Navigation Compose 2.9.0, lifecycle-viewmodel/runtime-compose, material-icons-core y desugaring de `java.time` (minSdk 24). |
 | Entidad, enums, DAO y base de datos | Hecho | `data/Movimiento.kt` (entidad + `TipoMovimiento` + `Categoria` con su tipo y texto), `MovimientoDao` (Flow por rango, `sustituir` en `@Transaction`), `CuentasDatabase`, `MovimientosRepositorio` (mes → rango `AAAA-MM-01`…`AAAA-MM-31`), `PreferenciasRepositorio`. Añadido enum `Moneda` (EUR/USD con símbolo); en DataStore se sigue guardando el texto `EUR`/`USD`. |
 | AppContainer y Application en el manifest | Hecho | `data/AppContainer.kt` crea los repositorios con `lazy`; `CuantoMeQuedaApplication` registrada con `android:name`. |
-| Navegación entre P-01 … P-04 | Pendiente | |
+| Navegación entre P-01 … P-04 | Hecho | `ui/navegacion/CuantoMeQuedaNavHost.kt` con rutas de texto (`Rutas`): `mes?anio=&mes=`, `movimiento?id=&anio=&mes=`, `ajustes`, `resumen`. Protegido contra dobles pulsaciones (`dropUnlessResumed` y comprobación de `RESUMED`). |
 | Textos en strings.xml | Hecho | Todos los textos, meses (`string-array meses`), categorías, errores, diálogos y M-01…M-08. |
 
 ## Pruebas de aceptación pasadas

@@ -67,6 +67,7 @@ fun PantallaMes(
     @StringRes mensajeExterno: Int,
     onMensajeExternoMostrado: () -> Unit,
     onAjustes: () -> Unit,
+    onResumen: () -> Unit,
     viewModel: MesViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val estado by viewModel.uiState.collectAsStateWithLifecycle()
@@ -98,6 +99,7 @@ fun PantallaMes(
                     MenuMes(
                         onExportar = viewModel::exportar,
                         onImportar = { confirmarImportar = true },
+                        onResumen = onResumen,
                         onAjustes = onAjustes
                     )
                 }
@@ -177,6 +179,7 @@ fun PantallaMes(
 private fun MenuMes(
     onExportar: () -> Unit,
     onImportar: () -> Unit,
+    onResumen: () -> Unit,
     onAjustes: () -> Unit
 ) {
     var abierto by remember { mutableStateOf(false) }
@@ -195,6 +198,7 @@ private fun MenuMes(
         )
         Opcion(R.string.menu_exportar, onExportar)
         Opcion(R.string.menu_importar, onImportar)
+        Opcion(R.string.menu_resumen, onResumen)
         Opcion(R.string.menu_ajustes, onAjustes)
     }
 }

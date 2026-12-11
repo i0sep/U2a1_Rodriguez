@@ -6,13 +6,13 @@ import androidx.room.PrimaryKey
 import com.example.poyect.R
 
 /** Tipo de un movimiento: el dinero entra (INGRESO) o sale (GASTO). */
-enum class TipoMovimiento(@StringRes val texto: Int) {
+enum class TipoMovimiento(@param:StringRes val texto: Int) {
     INGRESO(R.string.tipo_ingreso),
     GASTO(R.string.tipo_gasto)
 }
 
 /** Lista cerrada de categorías. Cada categoría pertenece a un único tipo. */
-enum class Categoria(val tipo: TipoMovimiento, @StringRes val texto: Int) {
+enum class Categoria(val tipo: TipoMovimiento, @param:StringRes val texto: Int) {
     NOMINA(TipoMovimiento.INGRESO, R.string.categoria_nomina),
     EXTRA(TipoMovimiento.INGRESO, R.string.categoria_extra),
     OTROS_INGRESOS(TipoMovimiento.INGRESO, R.string.categoria_otros_ingresos),
