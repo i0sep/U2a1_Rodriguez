@@ -13,7 +13,7 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | RF-03 | Color de «Te quedan» | Hecho | `colorSaldo(valor)` en `ui/theme/Theme.kt`: verde/rojo con tono distinto en claro y oscuro, `onSurface` si es 0. |
 | RF-04 | Mes vacío: totales a 0 y texto | Hecho | Si la lista está vacía `PantallaMes` muestra «Sin movimientos este mes»; los totales salen 0 de `sumOf` sobre lista vacía. |
 | RF-05 | Añadir movimiento | Hecho | `PantallaMovimiento` (segmentado Ingreso/Gasto, desplegable de categorías del tipo, campos con error debajo) + `MovimientoViewModel.guardar()` → `insertar`. Campos en `savedStateHandle.saveable { mutableStateOf }` para no perder nada al girar. Al guardar, P-02 deja `R.string.m01_guardado` en el `savedStateHandle` de P-01, que muestra el Snackbar. Los errores se muestran desde el principio (formulario vacío ya marca concepto e importe). |
-| RF-06 | Ingreso rellena sueldo, «Nómina» y categoría | Pendiente | |
+| RF-06 | Ingreso rellena sueldo, «Nómina» y categoría | Hecho | `MovimientoViewModel.cambiarTipo(tipo, conceptoNomina)`: en modo nuevo y tipo INGRESO lee `preferencias.sueldo.first()`; si es > 0 pone categoría NOMINA y rellena importe y concepto solo si están vacíos. El texto «Nómina» se pasa desde la pantalla (`stringResource`) para no usar Context en el ViewModel. |
 | RF-07 | Fecha propuesta | Hecho | P-01 pasa año y mes en la ruta `movimiento?anio=&mes=`; `MovimientoViewModel.fechaPropuesta()` devuelve hoy si coincide con el mes actual y si no `YearMonth.atDay(1)`. |
 | RF-08 | Editar movimiento | Hecho | Tocar una fila navega a `movimiento?id=`; el ViewModel carga el movimiento una sola vez (flag `cargado`) y `guardar()` hace `actualizar` con el mismo id. |
 | RF-09 | Borrar con D-01 | Pendiente | |

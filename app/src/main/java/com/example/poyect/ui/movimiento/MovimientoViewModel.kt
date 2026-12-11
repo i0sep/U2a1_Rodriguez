@@ -26,6 +26,7 @@ import com.example.poyect.util.parsearFechaIso
 import com.example.poyect.util.parsearImporte
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -115,11 +116,25 @@ class MovimientoViewModel(
         return if (visto == YearMonth.from(hoy)) hoy else visto.atDay(1)
     }
 
-    /** Al cambiar el tipo, la categoría pasa a la primera de ese tipo. */
-    fun cambiarTipo(nuevo: TipoMovimiento) {
+    /**
+     * Al cambiar el tipo, la categoría pasa a la primera de ese tipo.
+     * RF-06: al elegir Ingreso en un movimiento nuevo, si hay sueldo habitual (> 0),
+     * se rellenan el importe y el concepto que estén vacíos ([conceptoNomina] viene de strings.xml).
+     */
+    fun cambiarTipo(nuevo: TipoMovimiento, conceptoNomina: String) {
         if (nuevo == tipo) return
         tipo = nuevo
         categoria = Categoria.deTipo(nuevo).first()
+        if (esNuevo && nuevo == TipoMovimiento.INGRESO) {
+            viewModelScope.launch {
+                val sueldo = preferenciasRepositorio.sueldo.first()
+                if (sueldo > 0 && tipo == TipoMovimiento.INGRESO) {
+                    categoria = Categoria.NOMINA
+                    if (importe.isBlank()) importe = importeParaCampo(sueldo)
+                    if (concepto.isBlank()) concepto = conceptoNomina
+                }
+            }
+        }
     }
 
     fun cambiarCategoria(nueva: Categoria) { categoria = nueva }

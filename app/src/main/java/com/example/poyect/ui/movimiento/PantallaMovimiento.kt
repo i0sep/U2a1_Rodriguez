@@ -86,7 +86,8 @@ fun PantallaMovimiento(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            SelectorTipo(estado.tipo, viewModel::cambiarTipo)
+            val conceptoNomina = stringResource(R.string.concepto_nomina)
+            SelectorTipo(estado.tipo) { viewModel.cambiarTipo(it, conceptoNomina) }
 
             SelectorCategoria(estado.categoria, estado.categorias, viewModel::cambiarCategoria)
 
