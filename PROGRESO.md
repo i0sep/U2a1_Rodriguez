@@ -8,10 +8,10 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 
 | ID    | Requisito (resumen) | Estado | Cómo se ha hecho |
 |-------|---------------------|--------|------------------|
-| RF-01 | Mes actual con totales y lista | Pendiente | |
-| RF-02 | Flechas mes anterior / siguiente | Pendiente | |
-| RF-03 | Color de «Te quedan» | Pendiente | |
-| RF-04 | Mes vacío: totales a 0 y texto | Pendiente | |
+| RF-01 | Mes actual con totales y lista | Hecho | `MesViewModel.uiState` combina `movimientosDelMes(mes)` (Room, `ORDER BY fecha DESC, id DESC`) con la moneda; `MesUiState` calcula ingresos, gastos y te quedan. `PantallaMes` muestra tarjeta de totales y `LazyColumn` con signo, concepto, día/categoría e importe. |
+| RF-02 | Flechas mes anterior / siguiente | Hecho | `mesAnterior()`/`mesSiguiente()` con `YearMonth.minusMonths/plusMonths`; año y mes en `SavedStateHandle` (sobreviven al giro, no al cierre). |
+| RF-03 | Color de «Te quedan» | Hecho | `colorSaldo(valor)` en `ui/theme/Theme.kt`: verde/rojo con tono distinto en claro y oscuro, `onSurface` si es 0. |
+| RF-04 | Mes vacío: totales a 0 y texto | Hecho | Si la lista está vacía `PantallaMes` muestra «Sin movimientos este mes»; los totales salen 0 de `sumOf` sobre lista vacía. |
 | RF-05 | Añadir movimiento | Pendiente | |
 | RF-06 | Ingreso rellena sueldo, «Nómina» y categoría | Pendiente | |
 | RF-07 | Fecha propuesta | Pendiente | |
