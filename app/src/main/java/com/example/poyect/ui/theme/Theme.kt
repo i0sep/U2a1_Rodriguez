@@ -1,4 +1,4 @@
-package com.example.opencodeproyect.ui.theme
+package com.example.poyect.ui.theme
 
 import android.app.Activity
 import android.os.Build
@@ -9,6 +9,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
@@ -34,7 +35,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun OpencodeProyectTheme(
+fun PoyectTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = true,
@@ -55,4 +56,17 @@ fun OpencodeProyectTheme(
         typography = Typography,
         content = content
     )
+}
+/**
+ * Color para un saldo: verde si es positivo, rojo si es negativo
+ * y el color normal del texto si es 0 (RF-03, RF-14).
+ */
+@Composable
+fun colorSaldo(valor: Double): Color {
+    val oscuro = isSystemInDarkTheme()
+    return when {
+        valor > 0 -> if (oscuro) VerdeSaldoOscuro else VerdeSaldoClaro
+        valor < 0 -> if (oscuro) RojoSaldoOscuro else RojoSaldoClaro
+        else -> MaterialTheme.colorScheme.onSurface
+    }
 }

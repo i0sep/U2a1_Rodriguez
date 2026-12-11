@@ -28,11 +28,11 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 
 | Tarea | Estado | Cómo se ha hecho |
 |-------|--------|------------------|
-| Dependencias (Room + KSP, DataStore, Navigation) | Pendiente | |
-| Entidad, enums, DAO y base de datos | Pendiente | |
-| AppContainer y Application en el manifest | Pendiente | |
+| Dependencias (Room + KSP, DataStore, Navigation) | Hecho | Room 2.8.5 + KSP 2.3.15 (las KSP 2.2.x no funcionan con el Kotlin integrado de AGP 9), DataStore 1.1.7, Navigation Compose 2.9.0, lifecycle-viewmodel/runtime-compose, material-icons-core y desugaring de `java.time` (minSdk 24). |
+| Entidad, enums, DAO y base de datos | Hecho | `data/Movimiento.kt` (entidad + `TipoMovimiento` + `Categoria` con su tipo y texto), `MovimientoDao` (Flow por rango, `sustituir` en `@Transaction`), `CuentasDatabase`, `MovimientosRepositorio` (mes → rango `AAAA-MM-01`…`AAAA-MM-31`), `PreferenciasRepositorio`. Añadido enum `Moneda` (EUR/USD con símbolo); en DataStore se sigue guardando el texto `EUR`/`USD`. |
+| AppContainer y Application en el manifest | Hecho | `data/AppContainer.kt` crea los repositorios con `lazy`; `CuantoMeQuedaApplication` registrada con `android:name`. |
 | Navegación entre P-01 … P-04 | Pendiente | |
-| Textos en strings.xml | Pendiente | |
+| Textos en strings.xml | Hecho | Todos los textos, meses (`string-array meses`), categorías, errores, diálogos y M-01…M-08. |
 
 ## Pruebas de aceptación pasadas
 
@@ -47,3 +47,7 @@ Marcar con `x` al pasarla en el emulador o en el móvil.
 ## Notas y problemas
 
 <!-- Fecha · qué pasó · cómo se resolvió -->
+
+- 11/12/2026 · Proyecto renombrado de `OpencodeProyect` a `Poyect` (paquete `com.example.poyect`, tema `PoyectTheme`, estilo `Theme.Poyect`, `app_name`) a petición del autor.
+- 11/12/2026 · KSP 2.2.10-2.0.2 falla con AGP 9 («Using kotlin.sourceSets DSL … not allowed with built-in Kotlin») · se usa KSP 2.3.15 y Room 2.8.5.
+- 11/12/2026 · Validaciones (apartado 7) y formato de importes en `util/Validaciones.kt` y `util/Formato.kt`, compartidos entre pantallas e importación CSV; probados en `ValidacionesTest`.

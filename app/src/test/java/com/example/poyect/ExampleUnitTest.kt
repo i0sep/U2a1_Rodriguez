@@ -1,4 +1,4 @@
-package com.example.opencodeproyect
+package com.example.poyect
 
 import org.junit.Test
 

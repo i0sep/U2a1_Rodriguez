@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OpencodeProyect"
+rootProject.name = "Poyect"
 include(":app")

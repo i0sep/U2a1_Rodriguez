@@ -1,3 +1,112 @@
 <resources>
-    <string name="app_name">OpencodeProyect</string>
+    <string name="app_name">Poyect</string>
+
+    <!-- Meses (cabecera de P-01 y filas de P-04) -->
+    <string-array name="meses">
+        <item>Enero</item>
+        <item>Febrero</item>
+        <item>Marzo</item>
+        <item>Abril</item>
+        <item>Mayo</item>
+        <item>Junio</item>
+        <item>Julio</item>
+        <item>Agosto</item>
+        <item>Septiembre</item>
+        <item>Octubre</item>
+        <item>Noviembre</item>
+        <item>Diciembre</item>
+    </string-array>
+    <!-- %1$s = nombre del mes, %2$d = año -->
+    <string name="mes_anio">%1$s %2$d</string>
+
+    <!-- Tipos y categorías -->
+    <string name="tipo_ingreso">Ingreso</string>
+    <string name="tipo_gasto">Gasto</string>
+    <string name="categoria_nomina">Nómina</string>
+    <string name="categoria_extra">Extra</string>
+    <string name="categoria_otros_ingresos">Otros ingresos</string>
+    <string name="categoria_vivienda">Vivienda</string>
+    <string name="categoria_comida">Comida</string>
+    <string name="categoria_transporte">Transporte</string>
+    <string name="categoria_ocio">Ocio</string>
+    <string name="categoria_salud">Salud</string>
+    <string name="categoria_otros_gastos">Otros gastos</string>
+
+    <!-- Monedas -->
+    <string name="moneda_eur">€ (euro)</string>
+    <string name="moneda_usd">$ (dólar)</string>
+
+    <!-- Descripciones de botones de solo icono (accesibilidad) -->
+    <string name="cd_mes_anterior">Mes anterior</string>
+    <string name="cd_mes_siguiente">Mes siguiente</string>
+    <string name="cd_anio_anterior">Año anterior</string>
+    <string name="cd_anio_siguiente">Año siguiente</string>
+    <string name="cd_nuevo_movimiento">Nuevo movimiento</string>
+    <string name="cd_menu">Más opciones</string>
+    <string name="cd_volver">Volver</string>
+
+    <!-- P-01 Mes -->
+    <string name="ingresos">Ingresos</string>
+    <string name="gastos">Gastos</string>
+    <string name="te_quedan">Te quedan</string>
+    <string name="sin_movimientos">Sin movimientos este mes</string>
+    <string name="signo_ingreso">+</string>
+    <string name="signo_gasto">-</string>
+    <string name="menu_exportar">Exportar mes</string>
+    <string name="menu_importar">Importar mes</string>
+    <string name="menu_resumen">Resumen anual</string>
+    <string name="menu_ajustes">Ajustes</string>
+
+    <!-- P-02 Movimiento -->
+    <string name="titulo_nuevo_movimiento">Nuevo movimiento</string>
+    <string name="titulo_editar_movimiento">Editar movimiento</string>
+    <string name="campo_categoria">Categoría</string>
+    <string name="campo_concepto">Concepto</string>
+    <string name="campo_importe">Importe</string>
+    <string name="campo_fecha">Fecha (dd/mm/aaaa)</string>
+    <string name="concepto_nomina">Nómina</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="guardar">Guardar</string>
+
+    <!-- Errores de validación -->
+    <string name="error_concepto_vacio">Escribe un concepto</string>
+    <string name="error_concepto_largo">Máximo 30 caracteres</string>
+    <string name="error_concepto_punto_coma">No puede contener «;»</string>
+    <string name="error_importe_numero">Escribe un número válido</string>
+    <string name="error_importe_decimales">Máximo 2 decimales</string>
+    <string name="error_importe_cero">Debe ser mayor que 0</string>
+    <string name="error_importe_maximo">Máximo 999.999,99</string>
+    <string name="error_fecha">Fecha no válida (dd/mm/aaaa, año 2000-2099)</string>
+
+    <!-- P-03 Ajustes -->
+    <string name="titulo_ajustes">Ajustes</string>
+    <string name="campo_sueldo">Sueldo habitual</string>
+    <string name="campo_moneda">Moneda</string>
+
+    <!-- P-04 Resumen anual -->
+    <string name="titulo_resumen">Resumen anual</string>
+    <string name="balance">Balance</string>
+    <string name="total_anio">Total del año</string>
+    <string name="superavit">Superávit</string>
+    <string name="deficit">Déficit</string>
+    <string name="equilibrio">Equilibrio</string>
+
+    <!-- Diálogos -->
+    <!-- %1$s = concepto, %2$s = importe con moneda -->
+    <string name="dialogo_borrar">¿Borrar \"%1$s\" (%2$s)?</string>
+    <string name="borrar">Borrar</string>
+    <!-- %1$s = mes y año, %2$s = nombre del archivo -->
+    <string name="dialogo_importar">Se sustituirán los movimientos de %1$s por los del archivo %2$s. ¿Continuar?</string>
+    <string name="importar">Importar</string>
+
+    <!-- Mensajes (Snackbar) -->
+    <string name="m01_guardado">Movimiento guardado</string>
+    <string name="m02_sueldo_guardado">Sueldo guardado</string>
+    <string name="m03_borrado">Movimiento borrado</string>
+    <string name="m04_exportado">Mes exportado en %1$s</string>
+    <string name="m05_error_exportar">No se ha podido exportar</string>
+    <string name="m06_importados">Importados %1$d movimientos</string>
+    <string name="m06_ignoradas">(%1$d líneas ignoradas)</string>
+    <string name="m07_sin_archivo">No hay archivo %1$s</string>
+    <string name="m08_sin_validos">El archivo no tiene movimientos válidos</string>
 </resources>
