@@ -3,6 +3,7 @@ package com.example.poyect.ui.mes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.poyect.R
 import com.example.poyect.data.Moneda
 import com.example.poyect.data.Movimiento
 import com.example.poyect.data.MovimientosRepositorio
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.time.YearMonth
 
 /** Estado de P-01: el mes que se ve, sus movimientos y la moneda. Los totales se calculan. */
@@ -81,6 +83,14 @@ class MesViewModel(
     private fun cambiarMes(nuevo: YearMonth) {
         savedStateHandle[Rutas.ARG_ANIO] = nuevo.year
         savedStateHandle[Rutas.ARG_MES] = nuevo.monthValue
+    }
+
+    /** RF-09: borra el movimiento (ya confirmado en D-01) y avisa con M-03. */
+    fun borrar(movimiento: Movimiento) {
+        viewModelScope.launch {
+            movimientosRepositorio.borrar(movimiento)
+            _mensajes.send(Mensaje(R.string.m03_borrado))
+        }
     }
 
     private companion object {

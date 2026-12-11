@@ -1,7 +1,7 @@
 package com.example.poyect.ui.mes
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +30,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -64,6 +67,8 @@ fun PantallaMes(
     val estado by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
+    // Id del movimiento pendiente de confirmar en D-01 (se guarda para sobrevivir al giro)
+    var idABorrar by rememberSaveable { mutableStateOf<Long?>(null) }
 
     // Mensajes que manda el ViewModel (borrar, exportar, importar…)
     LaunchedEffect(Unit) {
@@ -112,13 +117,29 @@ fun PantallaMes(
                         FilaMovimiento(
                             movimiento,
                             estado.moneda,
-                            Modifier.clickable { onEditar(movimiento.id) }
+                            Modifier.combinedClickable(
+                                onClick = { onEditar(movimiento.id) },
+                                onLongClick = { idABorrar = movimiento.id }
+                            )
                         )
                         HorizontalDivider()
                     }
                 }
             }
         }
+    }
+
+    // D-01 (RF-09)
+    estado.movimientos.firstOrNull { it.id == idABorrar }?.let { movimiento ->
+        DialogoBorrar(
+            movimiento = movimiento,
+            moneda = estado.moneda,
+            onConfirmar = {
+                viewModel.borrar(movimiento)
+                idABorrar = null
+            },
+            onCancelar = { idABorrar = null }
+        )
     }
 }
 

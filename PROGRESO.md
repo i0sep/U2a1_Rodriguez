@@ -16,7 +16,7 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | RF-06 | Ingreso rellena sueldo, «Nómina» y categoría | Hecho | `MovimientoViewModel.cambiarTipo(tipo, conceptoNomina)`: en modo nuevo y tipo INGRESO lee `preferencias.sueldo.first()`; si es > 0 pone categoría NOMINA y rellena importe y concepto solo si están vacíos. El texto «Nómina» se pasa desde la pantalla (`stringResource`) para no usar Context en el ViewModel. |
 | RF-07 | Fecha propuesta | Hecho | P-01 pasa año y mes en la ruta `movimiento?anio=&mes=`; `MovimientoViewModel.fechaPropuesta()` devuelve hoy si coincide con el mes actual y si no `YearMonth.atDay(1)`. |
 | RF-08 | Editar movimiento | Hecho | Tocar una fila navega a `movimiento?id=`; el ViewModel carga el movimiento una sola vez (flag `cargado`) y `guardar()` hace `actualizar` con el mismo id. |
-| RF-09 | Borrar con D-01 | Pendiente | |
+| RF-09 | Borrar con D-01 | Hecho | Fila con `combinedClickable` (`onLongClick` guarda el id en `rememberSaveable`); `DialogoBorrar` en `ui/mes/Dialogos.kt`; al confirmar `MesViewModel.borrar()` borra en Room y envía M-03 por el canal de mensajes. |
 | RF-10 | Sueldo habitual en DataStore | Pendiente | |
 | RF-11 | Moneda € / $ en DataStore | Pendiente | |
 | RF-12 | Exportar mes a CSV | Pendiente | |

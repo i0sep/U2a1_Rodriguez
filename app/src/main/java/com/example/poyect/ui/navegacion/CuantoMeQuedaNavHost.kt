@@ -5,6 +5,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.Lifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -55,8 +57,8 @@ fun CuantoMeQuedaNavHost(
             // Mensaje que deja P-02 al guardar (0 = ninguno)
             val mensaje by entrada.savedStateHandle.getStateFlow(Rutas.MENSAJE, 0).collectAsState()
             PantallaMes(
-                onNuevo = { mes -> navController.navigate(Rutas.nuevoMovimiento(mes)) },
-                onEditar = { id -> navController.navigate(Rutas.editarMovimiento(id)) },
+                onNuevo = { mes -> navController.navegarDesde(entrada, Rutas.nuevoMovimiento(mes)) },
+                onEditar = { id -> navController.navegarDesde(entrada, Rutas.editarMovimiento(id)) },
                 mensajeExterno = mensaje,
                 onMensajeExternoMostrado = { entrada.savedStateHandle[Rutas.MENSAJE] = 0 }
             )
@@ -81,4 +83,12 @@ fun CuantoMeQuedaNavHost(
             )
         }
     }
+}
+
+/**
+ * Navega solo si la pantalla de origen sigue activa: evita abrir dos veces
+ * la misma pantalla si se pulsa dos veces seguidas.
+ */
+private fun NavHostController.navegarDesde(origen: NavBackStackEntry, ruta: String) {
+    if (origen.lifecycle.currentState == Lifecycle.State.RESUMED) navigate(ruta)
 }
