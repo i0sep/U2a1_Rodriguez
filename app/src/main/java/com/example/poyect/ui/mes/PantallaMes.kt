@@ -35,6 +35,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,6 +57,7 @@ import com.example.poyect.data.TipoMovimiento
 import com.example.poyect.ui.AppViewModelProvider
 import com.example.poyect.ui.theme.colorSaldo
 import com.example.poyect.util.formatearImporte
+import kotlinx.coroutines.launch
 import java.time.YearMonth
 
 /** P-01 Mes: totales del mes, lista de movimientos y acciones. */
@@ -83,11 +85,14 @@ fun PantallaMes(
         viewModel.mensajes.collect { snackbar.showSnackbar(it.texto(context)) }
     }
     // Mensaje que llega de otra pantalla (M-01 al guardar en P-02). Se marca como mostrado
-    // antes de enseñarlo para que no se repita al girar.
+    // para que no se repita al girar. El Snackbar se lanza en otro scope porque al marcarlo
+    // cambia la clave del LaunchedEffect y se cancelaría.
+    val scope = rememberCoroutineScope()
     LaunchedEffect(mensajeExterno) {
         if (mensajeExterno != 0) {
+            val texto = context.getString(mensajeExterno)
+            scope.launch { snackbar.showSnackbar(texto) }
             onMensajeExternoMostrado()
-            snackbar.showSnackbar(context.getString(mensajeExterno))
         }
     }
 

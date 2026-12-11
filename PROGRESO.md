@@ -38,11 +38,11 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 
 Marcar con `x` al pasarla en el emulador o en el móvil.
 
-- [ ] PA-01 · [ ] PA-02 · [ ] PA-03 · [ ] PA-04 · [ ] PA-05 · [ ] PA-06 · [ ] PA-07 · [ ] PA-08
-- [ ] PA-09 · [ ] PA-10 · [ ] PA-11 · [ ] PA-12 · [ ] PA-13 · [ ] PA-14 · [ ] PA-15 · [ ] PA-16
-- [ ] PA-17 · [ ] PA-18 · [ ] PA-19 · [ ] PA-20 · [ ] PA-21 · [ ] PA-22 · [ ] PA-23 · [ ] PA-24
-- [ ] PA-25 · [ ] PA-26 · [ ] PA-27 · [ ] PA-28 · [ ] PA-29 · [ ] PA-30 · [ ] PA-31 · [ ] PA-32
-- [ ] PA-33 · [ ] PA-34
+- [x] PA-01 · [x] PA-02 · [x] PA-03 · [x] PA-04 · [x] PA-05 · [x] PA-06 · [x] PA-07 · [x] PA-08
+- [x] PA-09 · [x] PA-10 · [x] PA-11 · [x] PA-12 · [x] PA-13 · [x] PA-14 · [x] PA-15 · [x] PA-16
+- [x] PA-17 · [x] PA-18 · [x] PA-19 · [x] PA-20 · [x] PA-21 · [x] PA-22 · [x] PA-23 · [x] PA-24
+- [x] PA-25 · [x] PA-26 · [x] PA-27 · [x] PA-28 · [ ] PA-29 · [ ] PA-30 · [ ] PA-31 · [x] PA-32
+- [x] PA-33 · [x] PA-34
 
 ## Notas y problemas
 
@@ -50,5 +50,7 @@ Marcar con `x` al pasarla en el emulador o en el móvil.
 
 - 11/12/2026 · Proyecto renombrado de `OpencodeProyect` a `Poyect` (paquete `com.example.poyect`, tema `PoyectTheme`, estilo `Theme.Poyect`, `app_name`) a petición del autor.
 - 11/12/2026 · KSP 2.2.10-2.0.2 falla con AGP 9 («Using kotlin.sourceSets DSL … not allowed with built-in Kotlin») · se usa KSP 2.3.15 y Room 2.8.5.
-- 11/12/2026 · No hay emulador (AVD) configurado en esta máquina: las PA de interfaz quedan para probarlas a mano. La lógica de PA-04…08, PA-21, PA-23, PA-24, PA-26…28 está cubierta por pruebas unitarias (`ValidacionesTest`, `CsvTest`), pero no se marcan hasta pasarlas en el móvil.
+- 11/12/2026 · PA pasadas en el emulador (sdk_gphone16k_x86_64) manejándolo por adb (uiautomator, input, capturas). PA-29…31 quedan pendientes de RF-14. Comprobado también el modo oscuro (verde/rojo legibles).
+- 11/12/2026 · Fallo encontrado al probar PA-03: M-01 no aparecía. Al marcar el mensaje como mostrado cambiaba la clave del `LaunchedEffect` y se cancelaba el `showSnackbar`. Se resuelve lanzando el Snackbar con `rememberCoroutineScope()` en `PantallaMes`.
+- 11/12/2026 · PA-14/15 se probaron con datos cargados por CSV (enero 2027) en vez de a mano; el color se midió en la captura (`#C62828` con -50, color normal con 0).
 - 11/12/2026 · Validaciones (apartado 7) y formato de importes en `util/Validaciones.kt` y `util/Formato.kt`, compartidos entre pantallas e importación CSV; probados en `ValidacionesTest`.
