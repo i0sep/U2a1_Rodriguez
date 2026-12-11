@@ -40,8 +40,8 @@ Marcar con `x` al pasarla en el emulador o en el móvil.
 
 - [x] PA-01 · [x] PA-02 · [x] PA-03 · [x] PA-04 · [x] PA-05 · [x] PA-06 · [x] PA-07 · [x] PA-08
 - [x] PA-09 · [x] PA-10 · [x] PA-11 · [x] PA-12 · [x] PA-13 · [x] PA-14 · [x] PA-15 · [x] PA-16
-- [x] PA-17 · [x] PA-18 · [x] PA-19 · [x] PA-20 · [x] PA-21 · [x] PA-22 · [ ] PA-23 · [ ] PA-24
-- [ ] PA-25 · [ ] PA-26 · [ ] PA-27 · [ ] PA-28 · [ ] PA-29 · [ ] PA-30 · [ ] PA-31 · [x] PA-32
+- [x] PA-17 · [x] PA-18 · [x] PA-19 · [x] PA-20 · [x] PA-21 · [x] PA-22 · [x] PA-23 · [x] PA-24
+- [x] PA-25 · [x] PA-26 · [x] PA-27 · [x] PA-28 · [ ] PA-29 · [ ] PA-30 · [ ] PA-31 · [x] PA-32
 - [x] PA-33 · [x] PA-34
 
 ## Notas y problemas
@@ -56,6 +56,6 @@ Marcar con `x` al pasarla en el emulador o en el móvil.
 - 11/12/2026 · Validaciones (apartado 7) y formato de importes en `util/Validaciones.kt` y `util/Formato.kt`, compartidos entre pantallas e importación CSV; probados en `ValidacionesTest`.
 - 11/12/2026 · Cambios tras la revisión (ESPECIFICACION.md 1.2):
   - Importes: las sumas se hacen en céntimos (`Long`) con `sumarImportes()`/`aCentimos()` y `parsearImporte()` redondea a céntimos. En la entidad se sigue guardando `Double` como pide el modelo de datos. Pruebas `sumaEnCentimosSinErroresDeRedondeo` y `totalesDelMesEnCentimos` (0,1 + 0,2 da exactamente 0,3; 1000 × 0,10 da 100,00).
-  - CSV: pasa de `getExternalFilesDir(null)` a `context.filesDir` (lo visto en clase). El archivo ya no se ve por USB; se consulta con el Device Explorer o `adb shell run-as com.example.poyect cat files/movimientos_AAAA_MM.csv`. Las PA-23…28 se pasaron con la carpeta antigua y hay que repetirlas.
+  - CSV: pasa de `getExternalFilesDir(null)` a `context.filesDir` (lo visto en clase). El archivo ya no se ve por USB; se consulta con el Device Explorer o `adb shell run-as com.example.poyect cat files/movimientos_AAAA_MM.csv`. Las PA-23…28 se han repetido con la carpeta nueva.
   - Borrar: icono de papelera en cada fila, además de la pulsación larga.
-  - Sin probar en el emulador: se cerró antes de poder comprobar la papelera y el CSV en `filesDir`.
+  - Repetidas en el emulador PA-18/19 (con papelera y con pulsación larga) y PA-23…28 con el CSV en `filesDir` (leído con `adb shell run-as`). M-07 y M-08 no borran nada del mes.
