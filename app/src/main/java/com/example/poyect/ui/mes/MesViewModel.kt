@@ -9,6 +9,7 @@ import com.example.poyect.data.Moneda
 import com.example.poyect.data.Movimiento
 import com.example.poyect.data.MovimientosRepositorio
 import com.example.poyect.data.PreferenciasRepositorio
+import com.example.poyect.data.ResultadoLectura
 import com.example.poyect.data.TipoMovimiento
 import com.example.poyect.ui.Mensaje
 import com.example.poyect.ui.navegacion.Rutas
@@ -103,6 +104,37 @@ class MesViewModel(
             val nombre = FicherosRepositorio.nombreArchivo(mes)
             val mensaje = if (ficherosRepositorio.exportar(mes, lista)) Mensaje(R.string.m04_exportado, listOf(nombre))
             else Mensaje(R.string.m05_error_exportar)
+            _mensajes.send(mensaje)
+        }
+    }
+
+    /**
+     * RF-13: sustituye los movimientos del mes por los del CSV (ya confirmado en D-02).
+     * Si no hay archivo (M-07) o no tiene líneas válidas (M-08) no se borra nada.
+     */
+    fun importar() {
+        val mes = mesActual
+        viewModelScope.launch {
+            val mensaje = when (val resultado = ficherosRepositorio.leer(mes)) {
+                ResultadoLectura.NoExiste ->
+                    Mensaje(R.string.m07_sin_archivo, listOf(FicherosRepositorio.nombreArchivo(mes)))
+                ResultadoLectura.Error -> Mensaje(R.string.m08_sin_validos)
+                is ResultadoLectura.Leido -> {
+                    if (resultado.validos.isEmpty()) {
+                        Mensaje(R.string.m08_sin_validos)
+                    } else {
+                        // Se insertan al revés para que los ids sigan el orden original del archivo
+                        // (el CSV va del más reciente al más antiguo)
+                        movimientosRepositorio.sustituirMes(mes, resultado.validos.reversed())
+                        Mensaje(
+                            R.string.m06_importados,
+                            listOf(resultado.validos.size),
+                            siguiente = if (resultado.ignoradas > 0)
+                                Mensaje(R.string.m06_ignoradas, listOf(resultado.ignoradas)) else null
+                        )
+                    }
+                }
+            }
             _mensajes.send(mensaje)
         }
     }

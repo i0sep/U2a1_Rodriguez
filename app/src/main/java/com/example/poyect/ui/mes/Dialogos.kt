@@ -37,3 +37,23 @@ fun DialogoBorrar(
         }
     )
 }
+
+/** D-02: confirmación antes de importar el CSV del mes (sustituye los movimientos). */
+@Composable
+fun DialogoImportar(
+    textoMes: String,
+    nombreArchivo: String,
+    onConfirmar: () -> Unit,
+    onCancelar: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onCancelar,
+        text = { Text(stringResource(R.string.dialogo_importar, textoMes, nombreArchivo)) },
+        confirmButton = {
+            TextButton(onClick = onConfirmar) { Text(stringResource(R.string.importar)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) }
+        }
+    )
+}

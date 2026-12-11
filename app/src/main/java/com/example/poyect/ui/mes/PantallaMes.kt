@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.poyect.R
+import com.example.poyect.data.FicherosRepositorio
 import com.example.poyect.data.Moneda
 import com.example.poyect.data.Movimiento
 import com.example.poyect.data.TipoMovimiento
@@ -73,6 +74,8 @@ fun PantallaMes(
     val context = LocalContext.current
     // Id del movimiento pendiente de confirmar en D-01 (se guarda para sobrevivir al giro)
     var idABorrar by rememberSaveable { mutableStateOf<Long?>(null) }
+    // D-02 abierto o no
+    var confirmarImportar by rememberSaveable { mutableStateOf(false) }
 
     // Mensajes que manda el ViewModel (borrar, exportar, importar…)
     LaunchedEffect(Unit) {
@@ -94,6 +97,7 @@ fun PantallaMes(
                 actions = {
                     MenuMes(
                         onExportar = viewModel::exportar,
+                        onImportar = { confirmarImportar = true },
                         onAjustes = onAjustes
                     )
                 }
@@ -153,12 +157,26 @@ fun PantallaMes(
             onCancelar = { idABorrar = null }
         )
     }
+
+    // D-02 (RF-13)
+    if (confirmarImportar) {
+        DialogoImportar(
+            textoMes = textoMes(estado.mes),
+            nombreArchivo = FicherosRepositorio.nombreArchivo(estado.mes),
+            onConfirmar = {
+                viewModel.importar()
+                confirmarImportar = false
+            },
+            onCancelar = { confirmarImportar = false }
+        )
+    }
 }
 
 /** Menú ⋮ de la barra superior de P-01. */
 @Composable
 private fun MenuMes(
     onExportar: () -> Unit,
+    onImportar: () -> Unit,
     onAjustes: () -> Unit
 ) {
     var abierto by remember { mutableStateOf(false) }
@@ -176,6 +194,7 @@ private fun MenuMes(
             }
         )
         Opcion(R.string.menu_exportar, onExportar)
+        Opcion(R.string.menu_importar, onImportar)
         Opcion(R.string.menu_ajustes, onAjustes)
     }
 }

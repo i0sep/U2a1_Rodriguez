@@ -20,7 +20,7 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | RF-10 | Sueldo habitual en DataStore | Hecho | `AjustesViewModel` rellena el campo una vez con `preferencias.sueldo.first()` (vacío si 0, si no `1400,00`); `guardarSueldo()` valida con `parsearSueldo` (vacío = 0), guarda en DataStore y envía M-02. `PantallaAjustes` con campo, error debajo y botón Guardar desactivado si no es válido. |
 | RF-11 | Moneda € / $ en DataStore | Hecho | Desplegable `SelectorMoneda` en P-03; `cambiarMoneda()` guarda el código `EUR`/`USD` al momento. Todas las pantallas leen `preferencias.moneda` (Flow) y formatean con `formatearImporte(valor, moneda)`. Acceso desde el menú ⋮ de P-01. |
 | RF-12 | Exportar mes a CSV | Hecho | Menú ⋮ → `MesViewModel.exportar()`: lee `listaDelMes` de Room y `FicherosRepositorio.exportar()` escribe (sobrescribe) `movimientos_AAAA_MM.csv` en `getExternalFilesDir(null)` con `Dispatchers.IO`; cada línea con `Movimiento.aLineaCsv()` (`util/Csv.kt`, importe `Locale.US` `%.2f`). Mes vacío → archivo vacío. M-04 / M-05. |
-| RF-13 | Importar mes desde CSV con D-02 | Pendiente | |
+| RF-13 | Importar mes desde CSV con D-02 | Hecho | Menú ⋮ → `DialogoImportar` (D-02) → `MesViewModel.importar()`: `FicherosRepositorio.leer()` (IO) valida cada línea con `parsearLineaCsv()` (formato, enums, categoría del tipo, apartado 7 y mes); si hay válidas, `sustituirMes()` borra e inserta en una `@Transaction`. M-06/M-07/M-08. Decisiones: las líneas en blanco se saltan sin contarlas como ignoradas; en el CSV el importe solo admite punto; si el archivo existe pero no se puede leer se muestra M-08. Probado en `CsvTest`. |
 | RF-14 | [A MANO] Resumen anual | Pendiente | |
 | RF-15 | (Opcional) Abrir mes desde resumen | Pendiente | |
 
@@ -50,4 +50,5 @@ Marcar con `x` al pasarla en el emulador o en el móvil.
 
 - 11/12/2026 · Proyecto renombrado de `OpencodeProyect` a `Poyect` (paquete `com.example.poyect`, tema `PoyectTheme`, estilo `Theme.Poyect`, `app_name`) a petición del autor.
 - 11/12/2026 · KSP 2.2.10-2.0.2 falla con AGP 9 («Using kotlin.sourceSets DSL … not allowed with built-in Kotlin») · se usa KSP 2.3.15 y Room 2.8.5.
+- 11/12/2026 · No hay emulador (AVD) configurado en esta máquina: las PA de interfaz quedan para probarlas a mano. La lógica de PA-04…08, PA-21, PA-23, PA-24, PA-26…28 está cubierta por pruebas unitarias (`ValidacionesTest`, `CsvTest`), pero no se marcan hasta pasarlas en el móvil.
 - 11/12/2026 · Validaciones (apartado 7) y formato de importes en `util/Validaciones.kt` y `util/Formato.kt`, compartidos entre pantallas e importación CSV; probados en `ValidacionesTest`.
