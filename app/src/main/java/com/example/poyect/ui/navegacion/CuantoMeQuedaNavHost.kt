@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.poyect.R
+import com.example.poyect.ui.ajustes.PantallaAjustes
 import com.example.poyect.ui.mes.PantallaMes
 import com.example.poyect.ui.movimiento.PantallaMovimiento
 import java.time.YearMonth
@@ -33,6 +34,9 @@ object Rutas {
 
     fun nuevoMovimiento(mes: YearMonth) = "movimiento?$ARG_ANIO=${mes.year}&$ARG_MES=${mes.monthValue}"
     fun editarMovimiento(id: Long) = "movimiento?$ARG_ID=$id"
+
+    /** P-03. */
+    const val AJUSTES = "ajustes"
 
     /** Clave para pasar a P-01 el mensaje que debe mostrar al volver (M-01). */
     const val MENSAJE = "mensaje"
@@ -60,7 +64,8 @@ fun CuantoMeQuedaNavHost(
                 onNuevo = { mes -> navController.navegarDesde(entrada, Rutas.nuevoMovimiento(mes)) },
                 onEditar = { id -> navController.navegarDesde(entrada, Rutas.editarMovimiento(id)) },
                 mensajeExterno = mensaje,
-                onMensajeExternoMostrado = { entrada.savedStateHandle[Rutas.MENSAJE] = 0 }
+                onMensajeExternoMostrado = { entrada.savedStateHandle[Rutas.MENSAJE] = 0 },
+                onAjustes = { navController.navegarDesde(entrada, Rutas.AJUSTES) }
             )
         }
 
@@ -81,6 +86,11 @@ fun CuantoMeQuedaNavHost(
                     navController.popBackStack()
                 }
             )
+        }
+
+        // P-03 Ajustes
+        composable(Rutas.AJUSTES) {
+            PantallaAjustes(onVolver = dropUnlessResumed { navController.popBackStack() })
         }
     }
 }

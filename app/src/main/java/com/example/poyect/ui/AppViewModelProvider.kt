@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.poyect.CuantoMeQuedaApplication
+import com.example.poyect.ui.ajustes.AjustesViewModel
 import com.example.poyect.ui.mes.MesViewModel
 import com.example.poyect.ui.movimiento.MovimientoViewModel
 
@@ -27,6 +28,9 @@ object AppViewModelProvider {
                 container.movimientosRepositorio,
                 container.preferenciasRepositorio
             )
+        }
+        initializer {
+            AjustesViewModel(createSavedStateHandle(), aplicacion().container.preferenciasRepositorio)
         }
     }
 }

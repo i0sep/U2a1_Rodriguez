@@ -15,8 +15,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -62,6 +65,7 @@ fun PantallaMes(
     onEditar: (Long) -> Unit,
     @StringRes mensajeExterno: Int,
     onMensajeExternoMostrado: () -> Unit,
+    onAjustes: () -> Unit,
     viewModel: MesViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val estado by viewModel.uiState.collectAsStateWithLifecycle()
@@ -85,7 +89,12 @@ fun PantallaMes(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(stringResource(R.string.app_name)) })
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    MenuMes(onAjustes = onAjustes)
+                }
+            )
         },
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
@@ -139,6 +148,24 @@ fun PantallaMes(
                 idABorrar = null
             },
             onCancelar = { idABorrar = null }
+        )
+    }
+}
+
+/** Menú ⋮ de la barra superior de P-01. */
+@Composable
+private fun MenuMes(onAjustes: () -> Unit) {
+    var abierto by remember { mutableStateOf(false) }
+    IconButton(onClick = { abierto = true }) {
+        Icon(Icons.Filled.MoreVert, stringResource(R.string.cd_menu))
+    }
+    DropdownMenu(expanded = abierto, onDismissRequest = { abierto = false }) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.menu_ajustes)) },
+            onClick = {
+                abierto = false
+                onAjustes()
+            }
         )
     }
 }

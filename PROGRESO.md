@@ -17,8 +17,8 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | RF-07 | Fecha propuesta | Hecho | P-01 pasa año y mes en la ruta `movimiento?anio=&mes=`; `MovimientoViewModel.fechaPropuesta()` devuelve hoy si coincide con el mes actual y si no `YearMonth.atDay(1)`. |
 | RF-08 | Editar movimiento | Hecho | Tocar una fila navega a `movimiento?id=`; el ViewModel carga el movimiento una sola vez (flag `cargado`) y `guardar()` hace `actualizar` con el mismo id. |
 | RF-09 | Borrar con D-01 | Hecho | Fila con `combinedClickable` (`onLongClick` guarda el id en `rememberSaveable`); `DialogoBorrar` en `ui/mes/Dialogos.kt`; al confirmar `MesViewModel.borrar()` borra en Room y envía M-03 por el canal de mensajes. |
-| RF-10 | Sueldo habitual en DataStore | Pendiente | |
-| RF-11 | Moneda € / $ en DataStore | Pendiente | |
+| RF-10 | Sueldo habitual en DataStore | Hecho | `AjustesViewModel` rellena el campo una vez con `preferencias.sueldo.first()` (vacío si 0, si no `1400,00`); `guardarSueldo()` valida con `parsearSueldo` (vacío = 0), guarda en DataStore y envía M-02. `PantallaAjustes` con campo, error debajo y botón Guardar desactivado si no es válido. |
+| RF-11 | Moneda € / $ en DataStore | Hecho | Desplegable `SelectorMoneda` en P-03; `cambiarMoneda()` guarda el código `EUR`/`USD` al momento. Todas las pantallas leen `preferencias.moneda` (Flow) y formatean con `formatearImporte(valor, moneda)`. Acceso desde el menú ⋮ de P-01. |
 | RF-12 | Exportar mes a CSV | Pendiente | |
 | RF-13 | Importar mes desde CSV con D-02 | Pendiente | |
 | RF-14 | [A MANO] Resumen anual | Pendiente | |
