@@ -40,8 +40,8 @@ Marcar con `x` al pasarla en el emulador o en el móvil.
 
 - [x] PA-01 · [x] PA-02 · [x] PA-03 · [x] PA-04 · [x] PA-05 · [x] PA-06 · [x] PA-07 · [x] PA-08
 - [x] PA-09 · [x] PA-10 · [x] PA-11 · [x] PA-12 · [x] PA-13 · [x] PA-14 · [x] PA-15 · [x] PA-16
-- [x] PA-17 · [x] PA-18 · [x] PA-19 · [x] PA-20 · [x] PA-21 · [x] PA-22 · [x] PA-23 · [x] PA-24
-- [x] PA-25 · [x] PA-26 · [x] PA-27 · [x] PA-28 · [ ] PA-29 · [ ] PA-30 · [ ] PA-31 · [x] PA-32
+- [x] PA-17 · [x] PA-18 · [x] PA-19 · [x] PA-20 · [x] PA-21 · [x] PA-22 · [ ] PA-23 · [ ] PA-24
+- [ ] PA-25 · [ ] PA-26 · [ ] PA-27 · [ ] PA-28 · [ ] PA-29 · [ ] PA-30 · [ ] PA-31 · [x] PA-32
 - [x] PA-33 · [x] PA-34
 
 ## Notas y problemas
