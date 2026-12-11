@@ -13,6 +13,8 @@ import com.example.poyect.data.ResultadoLectura
 import com.example.poyect.data.TipoMovimiento
 import com.example.poyect.ui.Mensaje
 import com.example.poyect.ui.navegacion.Rutas
+import com.example.poyect.util.aCentimos
+import com.example.poyect.util.sumarImportes
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -31,9 +33,10 @@ data class MesUiState(
     val movimientos: List<Movimiento> = emptyList(),
     val moneda: Moneda = Moneda.EUR
 ) {
-    val ingresos: Double = movimientos.filter { it.tipo == TipoMovimiento.INGRESO }.sumOf { it.importe }
-    val gastos: Double = movimientos.filter { it.tipo == TipoMovimiento.GASTO }.sumOf { it.importe }
-    val teQuedan: Double = ingresos - gastos
+    // Las sumas se hacen en céntimos para no arrastrar errores de redondeo del Double
+    val ingresos: Double = sumarImportes(movimientos.filter { it.tipo == TipoMovimiento.INGRESO }.map { it.importe })
+    val gastos: Double = sumarImportes(movimientos.filter { it.tipo == TipoMovimiento.GASTO }.map { it.importe })
+    val teQuedan: Double = (aCentimos(ingresos) - aCentimos(gastos)) / 100.0
 }
 
 class MesViewModel(

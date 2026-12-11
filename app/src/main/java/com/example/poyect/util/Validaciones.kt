@@ -54,9 +54,9 @@ fun errorImporte(texto: String): Int? {
     }
 }
 
-/** Importe ya validado (0.01 a 999999.99) o null. */
+/** Importe ya validado (0.01 a 999999.99) y redondeado a céntimos, o null. */
 fun parsearImporte(texto: String): Double? =
-    if (errorImporte(texto) == null) texto.trim().replace(',', '.').toDouble() else null
+    if (errorImporte(texto) == null) aCentimos(texto.trim().replace(',', '.').toDouble()) / 100.0 else null
 
 // ---------- Sueldo habitual ----------
 

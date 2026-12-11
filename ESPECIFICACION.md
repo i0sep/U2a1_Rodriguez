@@ -1,11 +1,12 @@
 # Especificación: ¿Cuánto me queda?
 
-Autor: José Ángel Rodríguez · Versión: 1.0 · Fecha: 10/12/2026
+Autor: José Ángel Rodríguez · Versión: 1.2 · Fecha: 11/12/2026
 
 | Versión | Fecha      | Cambios         |
 |---------|------------|-----------------|
 | 1.0     | 10/12/2026 | Primera versión |
 | 1.1     | 10/12/2026 | Se añade el apartado 11 (seguimiento en PROGRESO.md) |
+| 1.2     | 11/12/2026 | El CSV pasa a `filesDir`; RF-09 añade icono de papelera; los totales se suman en céntimos |
 
 ## 1. Descripción
 
@@ -29,7 +30,7 @@ Autor: José Ángel Rodríguez · Versión: 1.0 · Fecha: 10/12/2026
 | RF-06 | Rellenar, al elegir «Ingreso» en un movimiento nuevo, el importe con el sueldo habitual, el concepto con «Nómina» y la categoría con NOMINA, solo si el sueldo habitual es mayor que 0 y esos campos están vacíos. Los valores se pueden cambiar. | Imprescindible |
 | RF-07 | Proponer como fecha de un movimiento nuevo el día de hoy si se está viendo el mes actual, o el día 1 del mes que se está viendo en otro caso. | Imprescindible |
 | RF-08 | Editar un movimiento al tocarlo en la lista (P-02 con los datos cargados). | Imprescindible |
-| RF-09 | Borrar un movimiento al mantenerlo pulsado, previa confirmación (D-01). | Imprescindible |
+| RF-09 | Borrar un movimiento con el icono de papelera de su fila o al mantenerlo pulsado, previa confirmación (D-01). | Imprescindible |
 | RF-10 | Guardar el sueldo habitual en Ajustes (P-03); se recuerda al reabrir la app. | Imprescindible |
 | RF-11 | Elegir la moneda (€ o $) en un desplegable de Ajustes; se recuerda al reabrir y cambia el símbolo en todas las pantallas (sin convertir importes). | Imprescindible |
 | RF-12 | Exportar los movimientos del mes que se está viendo a un archivo CSV. | Imprescindible |
@@ -63,6 +64,7 @@ Room guarda los enum como texto con su nombre (`GASTO`, `COMIDA`…). En pantall
 - Ingresos del mes: suma de `importe` con tipo INGRESO y fecha dentro del mes.
 - Gastos del mes: suma de `importe` con tipo GASTO y fecha dentro del mes.
 - Te quedan: ingresos del mes − gastos del mes.
+- Las sumas se hacen en céntimos enteros (`Long`) y se convierten a euros al final, para que la suma de muchos `Double` no deje céntimos de más o de menos.
 - Ingresos, gastos y balance de cada mes del año y del año completo (RF-14).
 - Resultado anual: «Superávit» si el balance anual > 0, «Déficit» si < 0, «Equilibrio» si = 0.
 
@@ -84,7 +86,7 @@ No se cargan datos de ejemplo: la primera vez la lista está vacía (RF-04).
 
 ### Ficheros
 
-- `movimientos_AAAA_MM.csv` (por ejemplo `movimientos_2026_12.csv`) en la carpeta de la app `getExternalFilesDir(null)` (`Android/data/<paquete>/files/`), para poder copiarlo por USB a otro móvil.
+- `movimientos_AAAA_MM.csv` (por ejemplo `movimientos_2026_12.csv`) en la carpeta privada de la app `context.filesDir` (`/data/data/<paquete>/files/`). Solo la app puede leerla; para verlo desde el ordenador se usa el Device Explorer de Android Studio o `adb shell run-as <paquete>`.
   - Escritura (RF-12): se sobrescribe si ya existe.
   - Lectura (RF-13): se lee el archivo del mes que se está viendo.
   - Formato: sin cabecera, una línea por movimiento, campos separados por `;` en este orden: `fecha;tipo;categoria;concepto;importe`. Importe con punto decimal y 2 decimales. Ejemplo: `2026-12-03;GASTO;COMIDA;Mercadona;85.00`.
@@ -96,7 +98,7 @@ No se cargan datos de ejemplo: la primera vez la lista está vacía (RF-04).
 ### P-01 Mes (pantalla inicial)
 
 - Muestra: cabecera `<  Diciembre 2026  >` (RF-02), ingresos, gastos y «Te quedan» del mes (RF-01, RF-03), lista de movimientos con signo `+`/`-`, concepto e importe con el símbolo de la moneda (RF-01), o «Sin movimientos este mes» (RF-04).
-- Acciones: flechas `<` `>` (RF-02); tocar un movimiento → P-02 en modo editar (RF-08); mantener pulsado → D-01 (RF-09); botón `+` → P-02 en modo nuevo (RF-05).
+- Acciones: flechas `<` `>` (RF-02); tocar un movimiento → P-02 en modo editar (RF-08); icono de papelera o mantener pulsado → D-01 (RF-09); botón `+` → P-02 en modo nuevo (RF-05).
 - Menú ⋮ de la barra superior: Exportar mes (RF-12), Importar mes (D-02, RF-13), Resumen anual (P-04), Ajustes (P-03).
 
 ### P-02 Movimiento (nuevo / editar)

@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.FloatingActionButton
@@ -140,6 +141,7 @@ fun PantallaMes(
                         FilaMovimiento(
                             movimiento,
                             estado.moneda,
+                            onBorrar = { idABorrar = movimiento.id },
                             Modifier.combinedClickable(
                                 onClick = { onEditar(movimiento.id) },
                                 onLongClick = { idABorrar = movimiento.id }
@@ -269,16 +271,21 @@ private fun FilaTotal(
     }
 }
 
-/** Una fila de la lista: signo, concepto, categoría y fecha, e importe. */
+/** Una fila de la lista: signo, concepto, categoría y fecha, importe y papelera (RF-09). */
 @Composable
-private fun FilaMovimiento(movimiento: Movimiento, moneda: Moneda, modifier: Modifier = Modifier) {
+private fun FilaMovimiento(
+    movimiento: Movimiento,
+    moneda: Moneda,
+    onBorrar: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val signo = stringResource(
         if (movimiento.tipo == TipoMovimiento.INGRESO) R.string.signo_ingreso else R.string.signo_gasto
     )
     // La fecha se guarda AAAA-MM-DD; en la lista se muestra DD/MM
     val diaMes = movimiento.fecha.substring(8, 10) + "/" + movimiento.fecha.substring(5, 7)
     Row(
-        modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
@@ -295,5 +302,8 @@ private fun FilaMovimiento(movimiento: Movimiento, moneda: Moneda, modifier: Mod
             )
         }
         Text(formatearImporte(movimiento.importe, moneda), style = MaterialTheme.typography.bodyLarge)
+        IconButton(onClick = onBorrar) {
+            Icon(Icons.Filled.Delete, stringResource(R.string.cd_borrar_movimiento, movimiento.concepto))
+        }
     }
 }

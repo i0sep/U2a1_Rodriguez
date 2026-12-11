@@ -20,6 +20,6 @@ class AppContainer(context: Context) {
     }
 
     val ficherosRepositorio: FicherosRepositorio by lazy {
-        FicherosRepositorio { context.getExternalFilesDir(null) }
+        FicherosRepositorio { context.filesDir }
     }
 }

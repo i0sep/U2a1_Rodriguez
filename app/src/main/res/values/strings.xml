@@ -44,6 +44,8 @@
     <string name="cd_nuevo_movimiento">Nuevo movimiento</string>
     <string name="cd_menu">Más opciones</string>
     <string name="cd_volver">Volver</string>
+    <!-- %1$s = concepto del movimiento -->
+    <string name="cd_borrar_movimiento">Borrar %1$s</string>
 
     <!-- P-01 Mes -->
     <string name="ingresos">Ingresos</string>

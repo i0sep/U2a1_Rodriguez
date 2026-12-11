@@ -21,6 +21,10 @@ import com.example.poyect.R
  *
  * TODO RF-14: por hacer a mano.
  *  - ResumenViewModel + ResumenUiState (añadir su initializer en AppViewModelProvider).
+ *  - Los totales se calculan en el ViewModel a partir del Flow de Room: los movimientos del año
+ *    salen de MovimientoDao.movimientosEntre("AAAA-01-01", "AAAA-12-31") (añadir la función en
+ *    MovimientosRepositorio) y se agrupan por mes. Sumar con sumarImportes() (util/Formato.kt),
+ *    que suma en céntimos para no arrastrar errores de redondeo.
  *  - Cabecera `<  2026  >` para cambiar de año (descripciones cd_anio_anterior / cd_anio_siguiente).
  *  - Una fila por mes con ingresos, gastos y balance, fila «Total del año» y
  *    «Superávit» / «Déficit» / «Equilibrio» con colorSaldo() (ui/theme/Theme.kt).

@@ -21,8 +21,9 @@ sealed interface ResultadoLectura {
 
 /**
  * Exportar e importar los movimientos de un mes en CSV (RF-12, RF-13).
- * [carpeta] devuelve `getExternalFilesDir(null)` (`Android/data/<paquete>/files/`); se llama
- * dentro de Dispatchers.IO porque accede al disco. Puede ser null si el almacenamiento no está disponible.
+ * [carpeta] devuelve `context.filesDir`, la carpeta privada de la app. Se llama dentro de
+ * withContext(Dispatchers.IO) porque obtenerla puede tocar el disco: que la función sea `suspend`
+ * no la saca del hilo principal, lo que la saca es el withContext.
  */
 class FicherosRepositorio(private val carpeta: () -> File?) {
 
