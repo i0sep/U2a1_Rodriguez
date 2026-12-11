@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.poyect.R
+import com.example.poyect.data.FicherosRepositorio
 import com.example.poyect.data.Moneda
 import com.example.poyect.data.Movimiento
 import com.example.poyect.data.MovimientosRepositorio
@@ -37,7 +38,8 @@ data class MesUiState(
 class MesViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val movimientosRepositorio: MovimientosRepositorio,
-    preferenciasRepositorio: PreferenciasRepositorio
+    preferenciasRepositorio: PreferenciasRepositorio,
+    private val ficherosRepositorio: FicherosRepositorio
 ) : ViewModel() {
 
     init {
@@ -90,6 +92,18 @@ class MesViewModel(
         viewModelScope.launch {
             movimientosRepositorio.borrar(movimiento)
             _mensajes.send(Mensaje(R.string.m03_borrado))
+        }
+    }
+
+    /** RF-12: escribe el CSV del mes que se ve (M-04 o M-05). */
+    fun exportar() {
+        val mes = mesActual
+        viewModelScope.launch {
+            val lista = movimientosRepositorio.listaDelMes(mes)
+            val nombre = FicherosRepositorio.nombreArchivo(mes)
+            val mensaje = if (ficherosRepositorio.exportar(mes, lista)) Mensaje(R.string.m04_exportado, listOf(nombre))
+            else Mensaje(R.string.m05_error_exportar)
+            _mensajes.send(mensaje)
         }
     }
 

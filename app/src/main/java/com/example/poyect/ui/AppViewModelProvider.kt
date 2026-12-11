@@ -18,7 +18,8 @@ object AppViewModelProvider {
             MesViewModel(
                 createSavedStateHandle(),
                 container.movimientosRepositorio,
-                container.preferenciasRepositorio
+                container.preferenciasRepositorio,
+                container.ficherosRepositorio
             )
         }
         initializer {

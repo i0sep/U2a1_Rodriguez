@@ -19,7 +19,7 @@ Estados: `Pendiente` · `En curso` · `Hecho`
 | RF-09 | Borrar con D-01 | Hecho | Fila con `combinedClickable` (`onLongClick` guarda el id en `rememberSaveable`); `DialogoBorrar` en `ui/mes/Dialogos.kt`; al confirmar `MesViewModel.borrar()` borra en Room y envía M-03 por el canal de mensajes. |
 | RF-10 | Sueldo habitual en DataStore | Hecho | `AjustesViewModel` rellena el campo una vez con `preferencias.sueldo.first()` (vacío si 0, si no `1400,00`); `guardarSueldo()` valida con `parsearSueldo` (vacío = 0), guarda en DataStore y envía M-02. `PantallaAjustes` con campo, error debajo y botón Guardar desactivado si no es válido. |
 | RF-11 | Moneda € / $ en DataStore | Hecho | Desplegable `SelectorMoneda` en P-03; `cambiarMoneda()` guarda el código `EUR`/`USD` al momento. Todas las pantallas leen `preferencias.moneda` (Flow) y formatean con `formatearImporte(valor, moneda)`. Acceso desde el menú ⋮ de P-01. |
-| RF-12 | Exportar mes a CSV | Pendiente | |
+| RF-12 | Exportar mes a CSV | Hecho | Menú ⋮ → `MesViewModel.exportar()`: lee `listaDelMes` de Room y `FicherosRepositorio.exportar()` escribe (sobrescribe) `movimientos_AAAA_MM.csv` en `getExternalFilesDir(null)` con `Dispatchers.IO`; cada línea con `Movimiento.aLineaCsv()` (`util/Csv.kt`, importe `Locale.US` `%.2f`). Mes vacío → archivo vacío. M-04 / M-05. |
 | RF-13 | Importar mes desde CSV con D-02 | Pendiente | |
 | RF-14 | [A MANO] Resumen anual | Pendiente | |
 | RF-15 | (Opcional) Abrir mes desde resumen | Pendiente | |

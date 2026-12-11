@@ -92,7 +92,10 @@ fun PantallaMes(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    MenuMes(onAjustes = onAjustes)
+                    MenuMes(
+                        onExportar = viewModel::exportar,
+                        onAjustes = onAjustes
+                    )
                 }
             )
         },
@@ -154,19 +157,26 @@ fun PantallaMes(
 
 /** Menú ⋮ de la barra superior de P-01. */
 @Composable
-private fun MenuMes(onAjustes: () -> Unit) {
+private fun MenuMes(
+    onExportar: () -> Unit,
+    onAjustes: () -> Unit
+) {
     var abierto by remember { mutableStateOf(false) }
     IconButton(onClick = { abierto = true }) {
         Icon(Icons.Filled.MoreVert, stringResource(R.string.cd_menu))
     }
     DropdownMenu(expanded = abierto, onDismissRequest = { abierto = false }) {
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.menu_ajustes)) },
+        // Cada opción cierra el menú antes de hacer su acción
+        @Composable
+        fun Opcion(@StringRes texto: Int, accion: () -> Unit) = DropdownMenuItem(
+            text = { Text(stringResource(texto)) },
             onClick = {
                 abierto = false
-                onAjustes()
+                accion()
             }
         )
+        Opcion(R.string.menu_exportar, onExportar)
+        Opcion(R.string.menu_ajustes, onAjustes)
     }
 }
 

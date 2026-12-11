@@ -18,4 +18,8 @@ class AppContainer(context: Context) {
     val preferenciasRepositorio: PreferenciasRepositorio by lazy {
         PreferenciasRepositorio(context.dataStore)
     }
+
+    val ficherosRepositorio: FicherosRepositorio by lazy {
+        FicherosRepositorio { context.getExternalFilesDir(null) }
+    }
 }
